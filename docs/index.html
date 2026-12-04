@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0f2b1d">
+  <title>Amigo Invisible 🎁</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <main>
+    <header>
+      <p class="antetitulo">Navidad <span id="anio"></span></p>
+      <h1>Amigo Invisible</h1>
+      <p class="subtitulo">Escribe el código de 5 letras que te ha llegado por email y abre tu regalo.</p>
+    </header>
+
+    <div class="escena" data-estado="esperando">
+      <div class="regalo" aria-hidden="true">
+        <div class="tapa"></div>
+        <div class="caja"></div>
+      </div>
+
+      <form id="formulario" novalidate>
+        <label for="codigo">Tu código secreto</label>
+        <div class="casillas">
+          <input id="codigo" name="codigo" type="text" inputmode="text" maxlength="5"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 pattern="[A-Za-z]{5}" required aria-describedby="mensaje">
+          <div class="letras" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <button type="submit">Abrir mi regalo</button>
+        <p id="mensaje" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="revelacion" aria-live="assertive" hidden>
+        <p class="te-toca">Te ha tocado regalar a…</p>
+        <p class="nombre" id="nombre"></p>
+        <p class="pista">🤫 Que no se entere nadie</p>
+        <button type="button" id="ocultar">Ocultar</button>
+      </section>
+    </div>
+
+    <footer>
+      <p>Ni quien organiza puede ver el resultado: solo tu código lo desbloquea.</p>
+    </footer>
+  </main>
+
+  <div id="confeti" aria-hidden="true"></div>
+</body>
+</html>
