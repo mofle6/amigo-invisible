@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tests · Amigo Invisible</title>
+  <style>body{font:16px system-ui;margin:2rem}li{margin:.3rem 0}.ko{color:#b3122e}#resumen{font-weight:700}</style>
+</head>
+<body>
+  <h1>Tests</h1>
+  <ul id="lista"></ul>
+  <p id="resumen">Ejecutando…</p>
+  <script type="module">
+    import { ejecutar, tests } from './suite.mjs';
+    const lista = document.getElementById('lista');
+    const fallos = await ejecutar((ok, nombre, error) => {
+      const li = document.createElement('li');
+      li.textContent = `${ok ? '✅' : '❌'} ${nombre}${error ? ' — ' + error.message : ''}`;
+      if (!ok) li.className = 'ko';
+      lista.append(li);
+    });
+    document.getElementById('resumen').textContent = fallos ? `${fallos} fallo(s)` : `Todo OK (${tests.length})`;
+    document.body.dataset.resultado = fallos ? 'ko' : 'ok';
+  </script>
+</body>
+</html>

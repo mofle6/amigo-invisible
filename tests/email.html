@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Vista previa del email</title>
+  <style>body{margin:0;font:14px system-ui}header{padding:.6rem 1rem;background:#eee}iframe{border:0;width:100%;height:calc(100vh - 2.6rem)}</style>
+</head>
+<body>
+  <header id="asunto"></header>
+  <iframe id="vista" title="Vista previa del email"></iframe>
+  <script type="module">
+    import { crearEmail } from '../scripts/email.mjs';
+    const { asunto, html } = crearEmail({
+      nombre: 'Lucía', codigo: 'NIEVE', url: 'https://tu-usuario.github.io/amigo-invisible/',
+      presupuesto: '20 €', fecha: 'Cena del 23 de diciembre',
+    });
+    document.getElementById('asunto').textContent = `Asunto: ${asunto}`;
+    document.getElementById('vista').srcdoc = html;
+  </script>
+</body>
+</html>
