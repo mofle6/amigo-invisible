@@ -1,0 +1,83 @@
+name: 🎁 Sorteo del Amigo Invisible
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba = te llega a ti un email de ejemplo · real = sorteo de verdad y emails a todos"
+        type: choice
+        options: [prueba, real]
+        default: prueba
+      confirmacion:
+        description: "Solo para el modo real: escribe SORTEAR"
+        type: string
+        required: false
+
+concurrency:
+  group: sorteo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sorteo:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+
+      - name: Tests
+        run: npm test
+
+      - name: Sortear y cifrar (no imprime nada secreto)
+        run: node scripts/main.mjs preparar
+        env:
+          MODO: ${{ inputs.modo }}
+          CONFIRMACION: ${{ inputs.confirmacion }}
+          PARTICIPANTES: ${{ secrets.PARTICIPANTES }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          EMAIL_PRUEBA: ${{ secrets.EMAIL_PRUEBA }}
+
+      - name: Guardar data.json cifrado en el repositorio
+        env:
+          MODO: ${{ inputs.modo }}
+        run: |
+          git config user.name "duendes-del-amigo-invisible[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json
+          git commit -m "🎲 Sorteo ($MODO) · run $GITHUB_RUN_ID"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Publicar la web
+        id: despliegue
+        uses: actions/deploy-pages@v4
+
+      - name: Enviar emails
+        run: node scripts/main.mjs enviar
+        env:
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          IMAP_HOST: ${{ vars.IMAP_HOST }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          PRESUPUESTO: ${{ vars.PRESUPUESTO }}
+          FECHA_EVENTO: ${{ vars.FECHA_EVENTO }}
+          REMITENTE: ${{ vars.REMITENTE }}
+          BORRAR_ENVIADOS: ${{ vars.BORRAR_ENVIADOS }}
