@@ -1,0 +1,6 @@
+node_modules/
+.claude/
+# Nunca subas la lista real de participantes: va en el secret PARTICIPANTES
+participantes*.txt
+participantes*.csv
+*.local.*
