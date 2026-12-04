@@ -1,1 +1,16 @@
-{"version":1,"entradas":{}}
+{
+ "version": 1,
+ "sorteoId": "6eb9ac420500e44d",
+ "kdf": {
+  "nombre": "PBKDF2",
+  "hash": "SHA-256",
+  "iteraciones": 600000,
+  "sal": "AALuvN/XjKDPHpcKxWFHaA=="
+ },
+ "entradas": {
+  "e908da067fc76bff1633f5643e7f392a0c933b31570f430f534f3291b779557e": {
+   "iv": "rTsdnib4CRr1uDJy",
+   "c": "k2yhcBnVel60JengeP/xQ2jLWndjxE25El+Il8nnIZU/ccMbY0VNC1Oc/yfzQ9TwkrcuTkH2SHDH6zyEIbM/bfTntlrrvnOWuuvZ2KOzvTB/Im4VtmeiNivuyApHYqay3VEcQA9lW3ZDwIVJS3TcQaoUuJYDfbFudbzh3E5IzWZNTT1wDmj/4+WHpbEvwMSo"
+  }
+ }
+}
